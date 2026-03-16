@@ -9,8 +9,7 @@ This project uses the **MIMIC-IV (version 3.0)** dataset. Due to data privacy re
 
 > **Note:** Please ensure that all data files (or the provided demo data) are placed in the same root directory as the execution scripts before running the pipeline.
 
-## Pipeline and Usage
-
+## Pipeline 
 Our experiment is divided into the following sequential steps:
 
 ### Step 1: Data Preprocessing & Predictive Modeling
