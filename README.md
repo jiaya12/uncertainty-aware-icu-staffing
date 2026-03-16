@@ -9,7 +9,7 @@ This project uses the **MIMIC-IV (version 3.0)** dataset. Due to data privacy re
 
 > **Note:** Please ensure that all data files (or the provided demo data) are placed in the same root directory as the execution scripts before running the pipeline.
 
-## Pipeline 
+## Usage
 Our experiment is divided into the following sequential steps:
 
 ### Step 1: Data Preprocessing & Predictive Modeling
@@ -40,5 +40,5 @@ Before running the evaluation steps, you need to prepare the predictive risk dat
 
 > **Output Note:** All generated plots, charts, and visual figures from Step 3 and Step 4 will be automatically saved into the `figures/` directory within your project root.
 
-## ⚙️ Requirements
+## Requirements
 * Python 3.8+
