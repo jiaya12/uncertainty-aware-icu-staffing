@@ -7,7 +7,7 @@ import torch
 from sklearn.metrics import roc_auc_score, average_precision_score
 from typing import Dict, Tuple
 
-# 假设这些模块你在本地依然存在
+# Assumes these local modules are available in the current environment.
 from data_processor1 import TimeSeriesDataProcessor
 from linear_model import LinearTimeSeriesModel
 from lstm_model import LSTMModel
@@ -30,20 +30,20 @@ def load_data(data_path: str) -> pd.DataFrame:
 
 def get_vasopressor_features(df: pd.DataFrame) -> list:
     """Get feature columns specifically for Vasopressor prediction"""
-    # 这些列必须排除，因为它们包含未来信息(Leakage)或就是Target本身
+    # Exclude columns that contain future information, target leakage, or the target itself.
     exclude_columns = [
         'stay_id',      # ID
-        'timestep',     # 时间索引
-        'vasopressor',  # Target (当前任务目标)
-        'vaso_median',  # Target 相关
-        'vaso_max',     # Target 相关
-        'morta_hosp',   # 未来 Outcome
-        'morta_90',     # 未来 Outcome
-        'los'           # 未来 Outcome
+        'timestep',     # Time index
+        'vasopressor',  # Target for the current task
+        'vaso_median',  # Target-related variable
+        'vaso_max',     # Target-related variable
+        'morta_hosp',   # Future outcome
+        'morta_90',     # Future outcome
+        'los'           # Future outcome
     ]
     
-    # 包含了 mechvent 和 septic_shock 作为特征（如果它们在df里），
-    # 因为用并发症预测升压药需求是合理的。
+    # Keep mechvent and septic_shock as features if they are present in the dataframe,
+    # since using complication indicators to predict vasopressor need is clinically reasonable.
     return [col for col in df.columns if col not in exclude_columns]
 
 def split_data(df: pd.DataFrame, train_ratio: float = 0.8) -> Tuple[pd.DataFrame, pd.DataFrame]:
@@ -70,7 +70,7 @@ def evaluate_classification(targets: np.ndarray, predictions: np.ndarray, thresh
     binary_predictions = (predictions >= threshold).astype(int)
     accuracy = np.mean(binary_predictions == targets)
     
-    # 处理可能出现的 NaN (如果 targets 只有一个类别)
+    # Handle possible undefined metrics when targets contain only one class.
     try:
         auroc = roc_auc_score(targets, predictions)
         auprc = average_precision_score(targets, predictions)
@@ -101,7 +101,7 @@ def run_vasopressor_benchmark(model_type: str, include_treatments: bool,
     
     # 2. Filter Treatments if requested
     if not include_treatments:
-        # 定义治疗相关的变量
+        # Define treatment-related variables.
         treatment_vars = ['mechvent', 'abx_given', 'hours_since_first_abx', 
                           'num_abx', 'fluid_total', 'fluid_step', 'peep', 
                           'tidal_volume', 'minute_volume', 'peak_inspiratory_pressure', 
@@ -127,7 +127,7 @@ def run_vasopressor_benchmark(model_type: str, include_treatments: bool,
         val_df,
         return_meta=True)
 
-    # Safety Check for Empty Data (针对你之前的报错)
+    # Safety check for empty data.
     if len(train_features) == 0:
         raise ValueError(f"Train data is empty! prediction_horizon={prediction_horizon} might be too large for the available data duration.")
 
@@ -142,7 +142,7 @@ def run_vasopressor_benchmark(model_type: str, include_treatments: bool,
         model = LinearTimeSeriesModel(
             task_type='classification', 
             random_state=random_state,
-            regularization=None, # LogisticRegression usually handles penalty internally or via kwargs
+            regularization=None, # LogisticRegression usually handles the penalty internally or through kwargs.
             alpha=alpha
         )
     elif model_type == 'lstm':
@@ -236,7 +236,7 @@ if __name__ == "__main__":
 
     set_random_seeds(args.random_state)
     
-    # 显示当前的 Horizon，方便调试
+    # Display the current prediction horizon for easier debugging.
     print(f"Prediction Horizon: {args.prediction_horizon} hours")
     
     run_vasopressor_benchmark(
