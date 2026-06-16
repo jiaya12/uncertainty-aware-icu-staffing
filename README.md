@@ -2,6 +2,8 @@
 
 This repository contains the official implementation of our paper, detailing a risk-calibrated nurse scheduling framework driven by patient-level deterioration predictions.
 
+Paper was accepted by PKDD, 2026. 
+
 ## Dataset (MIMIC-IV)
 This project uses the **MIMIC-IV (version 3.0)** dataset. Due to data privacy regulations and user agreement requirements, the original raw data cannot be shared publicly in this repository. 
 * Researchers can request access to the complete dataset via [PhysioNet](https://physionet.org/content/mimiciv/3.0/).
