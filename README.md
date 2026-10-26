@@ -2,7 +2,25 @@
 
 This repository contains the official implementation of our paper, detailing a risk-calibrated nurse scheduling framework driven by patient-level deterioration predictions.
 
-Paper was accepted by ECML-PKDD, 2026. 
+Paper was accepted by ECML-PKDD, 2026. If you find our work useful, please consider citing our paper:
+Jiayan Yang, Ad Feelders, and Arno Siebes. "From Clinical Risk Prediction to Operational Decisions: An Uncertainty-Aware Framework for ICU Staffing." ECML PKDD 2026, Lecture Notes in Computer Science, vol. 16948, pp. 289–305, Springer, 2027.
+Paper: https://doi.org/10.1007/978-3-032-37679-4_17 
+
+```bibtex
+@inproceedings{yang2027clinical,
+  title     = {From Clinical Risk Prediction to Operational Decisions:
+               An Uncertainty-Aware Framework for ICU Staffing},
+  author    = {Yang, Jiayan and Feelders, Ad and Siebes, Arno},
+  booktitle = {Machine Learning and Knowledge Discovery in Databases.
+               Research Track and Applied Data Science Track},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {16948},
+  pages     = {289--305},
+  year      = {2027},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-032-37679-4_17}
+}
+```
 
 ## Dataset (MIMIC-IV)
 This project uses the **MIMIC-IV (version 3.0)** dataset. Due to data privacy regulations and user agreement requirements, the original raw data cannot be shared publicly in this repository. 
